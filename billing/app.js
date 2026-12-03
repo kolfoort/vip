@@ -13,7 +13,7 @@ async function load(){
  for(const check of checks)viesChecks.set(check.vat,check);
  render();
 }
-async function api(action,data){return Billing.action(action,data)}
+async function api(action,data){if(!navigator.onLine)throw Error('Geen internetverbinding. Verbind opnieuw en sla je registratie daarna nogmaals op.');return Billing.action(action,data)}
 function head(eyebrow,title,sub,actions=''){return `<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="sub">${sub}</p></div><div class="actions">${actions}</div></div>`}
 function empty(t,sub=''){return `<div class="empty"><strong>${t}</strong>${sub}</div>`}
 function tag(label,cls=''){return `<span class="status ${cls}">${esc(label)}</span>`}

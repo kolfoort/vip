@@ -1,0 +1,25 @@
+{
+  "id": "/billing/",
+  "name": "VIP Capital · Uren & facturen",
+  "short_name": "VIP Capital",
+  "lang": "nl-NL",
+  "start_url": "/billing/#hours",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f7",
+  "theme_color": "#142d3e",
+  "icons": [
+    {
+      "src": "app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
