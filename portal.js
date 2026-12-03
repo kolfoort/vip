@@ -1,3 +1,4 @@
+import {portalStorage} from './portal-session.js?v=20261203';
 import {ensurePortalSecurity} from './portal-security.js?v=20261029-mfa1';
 import {initializeAccountLanguage,setLanguage} from './portal-language.js?v=20261029-mfa1';
 import {prepareDocumentPreview,setDocumentAccess} from './document-sharing.js?v=20261028-vip-alignment';
@@ -255,7 +256,7 @@ async function start() {
   // An explicit guard prevents accidentally linking the Black Pearl project.
   if(config.url.includes('bibzafctpkekixsevqfx')) throw new Error('VIP Capital requires its own Supabase project.');
   const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.102.0');
-  db=createClient(config.url,config.publishableKey,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+  db=createClient(config.url,config.publishableKey,{auth:{storage:portalStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
   db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){resetPrivateView();if(page!=='login')location.replace('client-login.html');}});
   const {session}=check(await db.auth.getSession());
   if(['en','nl','de','es','ar'].includes(session?.user?.user_metadata?.language))setLanguage(session.user.user_metadata.language);
@@ -265,6 +266,7 @@ async function start() {
     $('login-form').hidden=false;
     if(session) { if(!await ensurePortalSecurity(db))return;location.replace('admin-home.html'); return; }
     $('login-form').addEventListener('submit',event=>{event.preventDefault();action($('login-button'),async()=>{
+      if($('remember-device')?.checked)localStorage.setItem('vip-remember-device','yes');else localStorage.removeItem('vip-remember-device');
       const result=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
       if(result.error){message('Sign-in unsuccessful. Check your email and password, or contact VIP Capital.');return;}
       if(!await ensurePortalSecurity(db))return;
