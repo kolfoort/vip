@@ -1,5 +1,5 @@
 import {fixed,decimal,amount,calc,available,commissionLine,issue,credit,outstanding,payment} from './engine.mjs';
-import {tr,languages,errorText} from './i18n.mjs';
+import {tr,languages,errorText} from './i18n.mjs?v=20261203-menu2';
 import {catalogue,categories,sourceLinks} from './catalogue.mjs';
 import {brandAssets} from './brand-assets.mjs';
 const KEY='sales-isolated-test-v2:'+window.SALES_USER_ID, $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
