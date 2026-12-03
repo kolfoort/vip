@@ -10,7 +10,7 @@ async function start(){
  window.SALES_USER_ID=session.user.id;
  db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){shell.hidden=true;showLogin()}});
  document.getElementById('sales-signout').onclick=async()=>{const r=await db.auth.signOut();if(r.error)error.textContent=r.error.message;else location.href=login};
- error.hidden=true;shell.hidden=false;await import('./app.mjs?v=20261203-menu2');
+ error.hidden=true;shell.hidden=false;await import('./app.mjs?v=20261203-unified');
 }
 function showLogin(){shell.hidden=true;error.innerHTML='<h1>Administratie openen</h1><p>Log in met je bestaande administratieaccount en authenticator. Open daarna Verkoop & commissies vanuit het menu.</p><a class="btn" href="'+login+'">Naar inloggen</a>';}
 start().catch(e=>{shell.hidden=true;error.textContent='De administratie kon niet worden geopend. '+(e.message||'Probeer opnieuw.');});
