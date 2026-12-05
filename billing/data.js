@@ -1,6 +1,6 @@
 import {portalStorage} from '../portal-session.js?v=20261203';
 import {config} from '../portal-config.js';
-import {createInvoicePDF} from './invoice-pdf.js?v=20261115-bold-invoice-title';
+import {createInvoicePDF} from './invoice-pdf.js?v=20261205-central2';
 const checked=r=>{if(r.error)throw r.error;return r.data};let db,revision,raw,member;const urls=[];
 export const Billing={
  async init(){
@@ -25,6 +25,7 @@ export const Billing={
   const entries=raw.entries.map(e=>{const p=projects.find(p=>p.id===e.project_id),i=raw.invoices.find(i=>i.id===e.invoice_id);return {...e,project_name:p?.name||'',client_id:p?.client_id,client_name:p?.client_name||'',invoice_number:i?.number,invoice_status:i?.status}}).sort((a,b)=>b.work_date.localeCompare(a.work_date)||b.id-a.id);
   const events=checked(await db.from('admin_billing_events').select('created_at,action,entity_id').order('created_at',{ascending:false}).limit(50));return {...raw,projects,entries,invoices:[...raw.invoices].sort((a,b)=>b.id-a.id),events};
  },
+ async productDraft(source,payload){const r=checked(await db.rpc('billing_product_draft',{p_revision:revision,p_source:source,p_payload:payload}));revision=r.revision;return r;},
  async action(action,payload){
   if(action==='invoice_issue'){
    let r=checked(await db.rpc('billing_action',{p_action:'prepare_issue',p_revision:revision,p_payload:payload}));revision=r.revision;

@@ -1,4 +1,4 @@
-import {PDFDocument,StandardFonts,rgb} from '../assets/vendor/pdf-lib.esm.min.js';
+import {PDFDocument,StandardFonts,rgb} from './pdf-lib.esm.min.js';
 const dictionary={
 nl:{title:'FACTUUR',credit:'CREDITNOTA',draft:'CONCEPT',page:'Pagina',bill_to:'FACTUUR AAN',registration:'KVK',vat_id:'BTW Nr.',invoice_date:'Factuurdatum',due_date:'Vervaldatum',currency:'Valuta',reference:'Referentie',services:'Datum / werkzaamheden',hours:'Uren',rate:'Tarief',amount:'Bedrag',next_day:'+1 dag',break:'Pauze',subtotal:'Subtotaal',vat:'BTW',total:'Totaal',reverse:'BTW verlegd / VAT reverse charged.',reverse_label:'BTW verlegd',exempt:'Vrijgesteld van BTW',vat_eur:'BTW-bedrag in EUR',payment:'Betaalinstructies',thanks:'Dank voor uw vertrouwen.',credit_ref:'Volledige creditnota voor factuur'},
 en:{title:'INVOICE',credit:'CREDIT NOTE',draft:'DRAFT',page:'Page',bill_to:'BILL TO',registration:'KVK',vat_id:'VAT Nr.',invoice_date:'Invoice date',due_date:'Due date',currency:'Currency',reference:'Reference',services:'Date / services',hours:'Hours',rate:'Rate',amount:'Amount',next_day:'+1 day',break:'Break',subtotal:'Subtotal',vat:'VAT',total:'Total',reverse:'Reverse charge - VAT payable by the recipient.',reverse_label:'VAT (reverse charge)',exempt:'VAT exempt',vat_eur:'VAT amount in EUR',payment:'Payment instructions',thanks:'Thank you for your business.',credit_ref:'Full credit note for invoice'},
@@ -44,15 +44,18 @@ export async function createInvoicePDF(inv){
  function tableHead(){
   if(y<125)newPage();
   page.drawRectangle({x:43,y:y-8,width:509,height:22,color:navy});
-  draw(49,y,t.services,8,bold,white);
-  for(const [x,label] of [[369,t.hours],[452,t.rate],[541,t.amount]])columnRight(x,y,label,bold,white);
+  draw(49,y,productInvoice?({nl:'Datum / omschrijving',en:'Date / description',de:'Datum / Beschreibung'}[lang]):t.services,8,bold,white);
+  for(const [x,label] of [[369,productInvoice?({nl:'Aantal',en:'Quantity',de:'Menge'}[lang]):t.hours],[452,productInvoice?({nl:'Prijs',en:'Unit price',de:'Einzelpreis'}[lang]):t.rate],[541,t.amount]])columnRight(x,y,label,bold,white);
   y-=23;
  }
+ const productInvoice=s.lines.some(r=>r.line_kind==='product');
+ const numberText=v=>{const [a,b]=String(v).split('.');const sep=new Intl.NumberFormat(locale).formatToParts(1.1).find(p=>p.type==='decimal').value;return new Intl.NumberFormat(locale).format(BigInt(a))+(b?sep+b:'')};
  const rowBlue=rgb(.91,.95,.98), rowBottom=76, rowPadding=19, lineHeight=10;
  tableHead();
  for(const [index,r] of s.lines.entries()){
   const fields=[];
   if(r.start_time)fields.push([r.start_time+' - '+r.end_time+(r.next_day?' ('+t.next_day+')':'')+(Number(r.break_minutes)?' | '+t.break+' '+r.break_minutes+' min':''),font]);
+  if(r.line_kind==='product')fields.push([({nl:'Eenheid',en:'Unit',de:'Einheit'}[lang])+': '+r.unit,font]);
   const project=r.project_name?.trim(),description=r.description?.trim();
   if(lang==='de' && /^Bediening Koning(?:s)?hoek$/i.test(project||'') && /^Bediening$/i.test(description||'')){
    fields.push(['Service im Landgasthof Koninghoek',bold]);
@@ -72,8 +75,8 @@ export async function createInvoicePDF(inv){
    page.drawRectangle({x:43,y:y+7-step,width:509,height:step,color:fill});
    draw(49,y-5,date(r.work_date),8,bold);
    if(first){
-    columnRight(369,y-5,hours(r.minutes));
-    columnRight(452,y-5,amount(r.rate_cents));
+    columnRight(369,y-5,r.line_kind==='product'?numberText(r.quantity):hours(r.minutes));
+    columnRight(452,y-5,r.line_kind==='product'?numberText(r.unit_rate):amount(r.rate_cents));
     columnRight(541,y-5,amount(r.total_cents));
    }
    chunk.forEach(([line,f],i)=>draw(49,y-5-(i+1)*lineHeight,line,8,f));
