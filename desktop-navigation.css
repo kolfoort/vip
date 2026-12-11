@@ -4,10 +4,10 @@
 .header-actions>.language-picker{order:1!important}
 @media(max-width:650px){.header-actions>.client-portal{font-size:9px;padding:8px 9px}}
 @media(min-width:1101px){
- body>header:has(#main-nav){max-width:1600px;padding:12px 28px;gap:22px}
+ body>header:has(#main-nav){max-width:1200px;padding:12px 24px;gap:20px}
  body>header:has(#main-nav)>.brand img{width:110px}
  body>header:has(#main-nav)>.menu-toggle{display:none}
- body>header:has(#main-nav)>#main-nav,body>header:has(#main-nav)>#main-nav.is-open{order:1;display:flex;position:static;inset:auto;flex:1;width:auto;flex-direction:row;align-items:center;justify-content:center;gap:16px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+ body>header:has(#main-nav)>#main-nav,body>header:has(#main-nav)>#main-nav.is-open{order:1;display:flex;position:static;inset:auto;flex:1;width:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
  body>header:has(#main-nav)>#main-nav>a,body>header:has(#main-nav)>#main-nav .vip-management-toggle{width:auto;padding:14px 0;white-space:nowrap;font-size:10px;letter-spacing:.025em}
  body>header:has(#main-nav)>.header-actions{order:2;margin-left:auto;gap:12px}
  body>header:has(#main-nav)>#main-nav .vip-management-nav{display:inline-flex;position:relative;width:auto}
@@ -24,3 +24,12 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 .service,.service-card,.path-card,.team-card,.team-photo-card,.portrait,.strategy-panel,.media-teaser-image,.media-card,.gallery-item{overflow:hidden}
 main img:not(.logo):not(.language-flag img),main video,main iframe{border-radius:18px}
 .language-options a,.dropdown-menu a,.vip-management-options a{border-radius:8px}
+
+.media-film,.media-photos figure{border-radius:18px!important;overflow:hidden}
+@media(min-width:1101px){
+ .header .nav>.client-account .cta,.header .nav>.language-picker .language-toggle{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:42px;min-height:42px;padding-block:0;line-height:1}
+ .header .nav>.client-account{display:flex;align-items:center}
+ body>header:has(#main-nav) .header-actions>.client-portal,body>header:has(#main-nav) .language-toggle{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:42px;min-height:42px;padding-block:0;line-height:1}
+}
+
+@media(max-width:1100px){.header .nav>.client-account .cta,.header .nav>.language-picker .language-toggle,body>header:has(#main-nav) .header-actions>.client-portal,body>header:has(#main-nav) .language-toggle{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:38px;min-height:38px;padding-block:0;line-height:1}}
