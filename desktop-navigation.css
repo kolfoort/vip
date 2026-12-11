@@ -1,0 +1,16 @@
+
+/* Wide screens use the full menu; mobile keeps the compact menu. */
+.header-actions>.client-portal{order:0;white-space:nowrap;border-radius:12px;padding:10px 14px;font-size:11px;letter-spacing:.06em}
+.header-actions>.language-picker{order:1!important}
+@media(max-width:650px){.header-actions>.client-portal{font-size:9px;padding:8px 9px}}
+@media(min-width:1101px){
+ body>header:has(#main-nav){max-width:1600px;padding:12px 28px;gap:22px}
+ body>header:has(#main-nav)>.brand img{width:110px}
+ body>header:has(#main-nav)>.menu-toggle{display:none}
+ body>header:has(#main-nav)>#main-nav,body>header:has(#main-nav)>#main-nav.is-open{order:1;display:flex;position:static;inset:auto;flex:1;width:auto;flex-direction:row;align-items:center;justify-content:center;gap:16px;padding:0;margin:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+ body>header:has(#main-nav)>#main-nav>a,body>header:has(#main-nav)>#main-nav .vip-management-toggle{width:auto;padding:14px 0;white-space:nowrap;font-size:10px;letter-spacing:.025em}
+ body>header:has(#main-nav)>.header-actions{order:2;margin-left:auto;gap:12px}
+ body>header:has(#main-nav)>#main-nav .vip-management-nav{display:inline-flex;position:relative;width:auto}
+ body>header:has(#main-nav)>#main-nav .vip-management-options{position:absolute;top:100%;left:-16px;min-width:220px;margin:0;padding:8px 12px;box-shadow:0 12px 30px #0005}
+ body>header:has(#main-nav)>#main-nav .vip-management-nav:hover .vip-management-options{display:block}
+}
